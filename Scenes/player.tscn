@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://b3yb3qkey22lb"]
+
+[ext_resource type="Script" uid="uid://bx31ajd6sni8s" path="res://Scripts/player.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://l8stlg0hbted" path="res://Sprites/Player/Clown_Lion.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://cc4de3a6r0q3t" path="res://Sprites/Player/Lion.png" id="3_sweqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(64, 0, 16, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(64, 0, 16, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(80, 0, 16, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hkg3b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(192, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(128, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(160, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(192, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w10v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hkg3b"]
+radius = 8.0
+height = 28.0
+
+[node name="Player" type="CharacterBody2D" unique_id=806134442]
+script = ExtResource("1_i3pqv")
+
+[node name="Charlie" type="AnimatedSprite2D" parent="." unique_id=2009848479]
+position = Vector2(-3, -21)
+sprite_frames = SubResource("SpriteFrames_hkg3b")
+animation = &"Idle"
+
+[node name="Lion" type="AnimatedSprite2D" parent="." unique_id=1365183601]
+sprite_frames = SubResource("SpriteFrames_8w10v")
+animation = &"Jump"
+
+[node name="Lion_Collision" type="CollisionShape2D" parent="." unique_id=699754250]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_hkg3b")
